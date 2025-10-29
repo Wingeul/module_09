@@ -177,12 +177,3 @@ void BitcoinExchange::findDateAndCalculate()
 		std::cout << std::setprecision(7) << LineData.date << " => " << std::setprecision(7) << LineData.value << " = " << std::setprecision(7) << (float)(LineData.value * (*it).second) << std::endl;
 	}
 }
-
-void BitcoinExchange::printMap()
-{
-	std::map<std::string, float>::const_iterator it;
-	for (it = btcData.begin(); it != btcData.end(); ++it)
-	{
-		std::cout << it->first << std::endl;
-	}
-}

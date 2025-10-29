@@ -78,7 +78,6 @@ void PmergeMe::runDeque(std::deque<int> &container)
     mergeInsertSortDeque(container, 0, container.size() - 1);
 };
 
-/***************************************Deque sorting part***************************************/
 void PmergeMe::mergeInsertSortDeque(std::deque<int> &container, int start, int end)
 {
     int newEnd;
@@ -151,30 +150,24 @@ void caluclateTime(std::vector<int> &Vcontainer, std::deque<int> &Dcontainer,dou
     
 }
 
-void print(std::vector<int> &Vec, std::deque<int> &Deq)
+void print_before(std::vector<int> &Vec)
 {
-
-    static int i = 0;
-
-    if (!i)
-        std::cout << MAG << "Vector "  << "befor : " << BEFOR;
-    else
-        std::cout << MAG << "Vector "<< "after : " << AFTER; 
-
-    typedef typename std::vector<int>::const_iterator Viterator;
+    std::cout << "Before: ";
+    typedef std::vector<int>::const_iterator Viterator;
     for (Viterator Vit = Vec.begin(); Vit != Vec.end(); ++Vit)
 		std::cout << *Vit << " ";
     std::cout << std::endl;
+}
 
-    if (!i)
-        std::cout << MAG << "Deque " << " befor : " << BEFOR ;
-    else
-        std::cout << MAG << "Deque "  << " after : " << AFTER;
-    typedef typename std::deque<int>::const_iterator Diterator;
-    for (Diterator Dit = Deq.begin(); Dit != Deq.end(); ++Dit)
-		std::cout << *Dit << " ";
+void print_after(std::vector<int> &Vec, double timevec, double timedeque, int size)
+{
+    std::cout << "After: ";
+    typedef std::vector<int>::const_iterator Viterator;
+    for (Viterator Vit = Vec.begin(); Vit != Vec.end(); ++Vit)
+		std::cout << *Vit << " ";
     std::cout << std::endl;
-    i++;
+    std::cout << std::endl << "Time to process a range of " <<  size - 1 <<  " elements with std::vector : " << timevec << " us" << std::endl;
+    std::cout << "Time to process a range of " <<  size - 1 <<  " elements with std::deque :  " << timedeque << " us" << std::endl;
 }
 
 int midPoint(int start, int end)

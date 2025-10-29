@@ -19,8 +19,7 @@ RPN::RPN(const RPN &src) {
 
 bool RPN::operatorIsValid(char Operator)
 {
-	if (Operator == '/' || Operator == '+' || Operator == '-'
-		|| Operator == '*')
+	if (Operator == '/' || Operator == '+' || Operator == '-' || Operator == '*')
 		return (true);
 	else
 		return (false);
@@ -56,10 +55,13 @@ RPN::RPN(std::string rpn) : resault(0)
 			Stack.pop();
 			if (rpn[index] == '/' && operand.second == 0)
 				throw " : division by zero";
-			resault = (rpn[index] == '+') ? (operand.first
-				+ operand.second ): (rpn[index] == '-') ? (operand.first
-				- operand.second) : (rpn[index] == '*') ? (operand.first
-				* operand.second) : (operand.first / operand.second);
+			switch (rpn[index])
+			{
+			case ('+') : resault = operand.first + operand.second; break;
+			case ('-') : resault = operand.first - operand.second; break;
+			case ('*') : resault = operand.first * operand.second; break;
+			default : resault = operand.first / operand.second; break;
+			}
 			Stack.push(resault);
 		}
 	}

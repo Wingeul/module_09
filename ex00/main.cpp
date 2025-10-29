@@ -6,7 +6,7 @@
 #include <fstream>
 #include <string>
 
-//todo error msg need to be excat look at subject and need more test
+
 int main(int argc, char **argv)
 {
     if(argc < 2)
@@ -19,7 +19,6 @@ int main(int argc, char **argv)
         throw static_cast<std::string>("too many args");
     BitcoinExchange  bitcoin;
     bitcoin.handleInputFile(argv[1]);
-    // bitcoin.printMap();
 
     }
     catch(std::string error)

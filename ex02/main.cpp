@@ -25,16 +25,9 @@ int main (int argc, char **argv)
 
 
         std::cout << std::endl;
-        print(Vec, Deq);
+        print_before(Vec);
         caluclateTime(Vec, Deq , vectorSortingTime, dequeSortingTime);
-        std::cout << std::endl;
-        std::cout << BLUE << "      +------------------------+" << std::endl;
-        std::cout << "      |" << RED << "         Process" << BLUE << "        |" << std::endl;
-        std::cout << "      +------------------------+" << RESET << std::endl;
-        std::cout << std::endl;
-        print(Vec, Deq);
-        std::cout << std::endl <<  YELLOW << "Time to process a range of " <<  argc - 1 <<  " elements with std::vector : " << vectorSortingTime << " us" << std::endl;
-        std::cout << "Time to process a range of " <<  argc - 1 <<  " elements with std::deque :  " << dequeSortingTime << " us" << RESET << std::endl;
+        print_after(Vec, vectorSortingTime, dequeSortingTime, argc);
     }
     catch(const char *errorMsg)
     {
